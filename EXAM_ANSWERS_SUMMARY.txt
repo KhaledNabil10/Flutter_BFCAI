@@ -1,0 +1,226 @@
+================================================================================
+                    FINAL EXAM 2022~2023 - ANSWER KEY
+================================================================================
+
+QUESTION 1: MULTIPLE CHOICE QUESTIONS
+================================================================================
+
+1) Which of the following is not a valid variable name in C?
+   Answer: c) 2variable
+   Reason: Variable names cannot start with a digit
+
+2) What is the output of the following code?
+   int x = 5; printf("%d", x++);
+   Answer: a) 5
+   Reason: Post-increment uses value first, then increments
+
+3) Which operator has the highest precedence?
+   Answer: a) ()
+   Reason: Parentheses have the highest precedence in C
+
+4) What is the size of int data type in C (on most systems)?
+   Answer: c) 4 bytes
+   Reason: Standard size on 32-bit and 64-bit systems
+
+5) Which loop is guaranteed to execute at least once?
+   Answer: c) do-while loop
+   Reason: Condition is checked after the loop body executes
+
+================================================================================
+
+QUESTION 2: CODE ANALYSIS
+================================================================================
+
+Code:
+    int a = 10, b = 20, c;
+    c = a++ + ++b;
+    printf("%d %d %d", a, b, c);
+
+Output: 11 21 31
+
+Explanation:
+- a++ uses 10, then increments to 11
+- ++b increments to 21, then uses 21
+- c = 10 + 21 = 31
+- Final: a=11, b=21, c=31
+
+================================================================================
+
+QUESTION 3: SUM POSITIVE AND NEGATIVE NUMBERS
+================================================================================
+
+Task: Read 10 integers and print sum of positive and negative separately
+
+Solution: See file q3_sum_positive_negative.c
+
+Key Points:
+- Use array to store 10 integers
+- Use two variables: sum_positive and sum_negative
+- Loop through array and check if each number is positive or negative
+- Add to appropriate sum
+- Zero is neither positive nor negative
+
+================================================================================
+
+QUESTION 4: PRIME NUMBER FUNCTION
+================================================================================
+
+Task: Write function that returns 1 if prime, 0 otherwise
+
+Solution: See file q4_prime_check.c
+
+Key Points:
+- Numbers less than 2 are not prime
+- 2 is the only even prime
+- Check divisors from 3 to sqrt(n)
+- Only check odd divisors for efficiency
+
+Algorithm:
+    int isPrime(int num) {
+        if (num < 2) return 0;
+        if (num == 2) return 1;
+        if (num % 2 == 0) return 0;
+        for (int i = 3; i * i <= num; i += 2) {
+            if (num % i == 0) return 0;
+        }
+        return 1;
+    }
+
+================================================================================
+
+QUESTION 5: ARRAY OPERATIONS
+================================================================================
+
+Task: Read 5 integers, find max, min, and average
+
+Solution: See file q5_array_operations.c
+
+Key Points:
+- Initialize max and min with first element
+- Loop through remaining elements
+- Update max if current > max
+- Update min if current < min
+- Calculate sum and average
+- Cast to float for decimal precision: (float)sum / 5
+
+================================================================================
+
+QUESTION 6: STRING MANIPULATION
+================================================================================
+
+Task: Count vowels and consonants in a string
+
+Solution: See file q6_vowel_consonant.c
+
+Key Points:
+- Use fgets() to read string with spaces
+- Convert characters to lowercase for easier checking
+- Use isalpha() to check if character is a letter
+- Check if vowel: a, e, i, o, u
+- Otherwise it's a consonant
+- Ignore non-alphabetic characters
+
+================================================================================
+
+QUESTION 7: POINTERS
+================================================================================
+
+Task: Explain pointers and write swap function
+
+Solution: See file q7_swap_pointers.c
+
+Pointer Basics:
+- Pointer stores memory address of another variable
+- & operator gets address of variable
+- * operator accesses value at address
+
+Swap Function:
+    void swap(int *a, int *b) {
+        int temp = *a;
+        *a = *b;
+        *b = temp;
+    }
+
+Call: swap(&num1, &num2);
+
+Why use pointers?
+- Allows function to modify original variables
+- Pass by reference instead of pass by value
+
+================================================================================
+
+QUESTION 8: STRUCTURES
+================================================================================
+
+Task: Define student structure and read/display 3 students
+
+Solution: See file q8_student_structure.c
+
+Structure Definition:
+    struct Student {
+        char name[50];
+        int id;
+        float grade;
+    };
+
+Key Points:
+- Structure groups related data
+- Use dot operator to access members: student.name
+- Can create array of structures
+- Use fgets() for reading names with spaces
+- Display all information in formatted manner
+
+================================================================================
+
+COMPILED PROGRAMS
+================================================================================
+
+All programs have been compiled and are ready to run:
+
+./q2_output  - Question 2 output demonstration
+./q3         - Sum positive/negative numbers
+./q4         - Prime number checker
+./q5         - Array operations (max, min, average)
+./q6         - Vowel and consonant counter
+./q7         - Swap using pointers
+./q8         - Student structure
+
+================================================================================
+
+KEY CONCEPTS SUMMARY
+================================================================================
+
+1. Variables: Must start with letter or underscore, not digit
+2. Operators: Know precedence and pre/post increment
+3. Loops: for (known iterations), while (condition), do-while (at least once)
+4. Arrays: Index starts at 0, last index is size-1
+5. Functions: Can return values and take parameters
+6. Pointers: & for address, * for value, enables pass-by-reference
+7. Strings: Array of characters ending with '\0'
+8. Structures: User-defined type grouping related data
+
+================================================================================
+
+EXAM PREPARATION TIPS
+================================================================================
+
+✓ Understand operator precedence
+✓ Master pre vs post increment/decrement
+✓ Practice array operations
+✓ Know when to use each loop type
+✓ Understand pointer syntax and usage
+✓ Practice string manipulation
+✓ Know structure syntax and member access
+✓ Test code with edge cases
+✓ Initialize all variables before use
+✓ Check array bounds
+
+================================================================================
+
+For detailed explanations, see: Final_2022_2023_Solutions.md
+For quick reference, see: QUICK_REFERENCE.md
+For usage guide, see: README_SOLUTIONS.md
+
+================================================================================
+                            GOOD LUCK! 🎓
+================================================================================
